@@ -793,11 +793,11 @@
     }
   };
   sourceImg.onerror = () => {
-    if (sourceImg.src !== "assets/viharnath.jpg" && !sourceImg.src.endsWith("assets/viharnath.jpg")) {
-      sourceImg.src = "assets/viharnath.jpg";
+    if (sourceImg.src !== "viharnath.jpg" && !sourceImg.src.endsWith("viharnath.jpg")) {
+      sourceImg.src = "viharnath.jpg";
     }
   };
-  sourceImg.src = window.VIHARNATH_IMAGE_DATA || "assets/viharnath.jpg";
+  sourceImg.src = window.VIHARNATH_IMAGE_DATA || "viharnath.jpg";
 
   // ==============================
   // 5. Passport Studio Controls & Interactions
@@ -1266,7 +1266,7 @@
     } else {
       hole.dataset.kind = "vihar";
       const bubble = BUBBLES[Math.floor(Math.random() * BUBBLES.length)];
-      mole.innerHTML = `<div class="mole-bubble">${bubble}</div><img class="mole-avatar" src="assets/viharnath.jpg" alt="Viharnath" />`;
+      mole.innerHTML = `<div class="mole-bubble">${bubble}</div><img class="mole-avatar" src="viharnath.jpg" alt="Viharnath" />`;
     }
 
     hole.classList.add("up");
