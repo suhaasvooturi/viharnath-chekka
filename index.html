@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIHARNATH.GOV.LOL — Ministry of Unblinking Affairs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Particle / Rain Layer -->
+  <canvas id="fx-overlay" aria-hidden="true"></canvas>
+
+  <!-- Boss Mode Fake Boring Page -->
+  <div id="boss-mode-overlay" class="boss-overlay hidden" role="dialog" aria-label="Study Notes">
+    <div class="boss-wiki-wrap">
+      <div class="boss-wiki-top">
+        <span>📘 Academic Reference Encyclopedia — Botany 104</span>
+        <button id="exit-boss-btn" class="boss-return-btn" type="button">
+          👀 Coast is clear — Bring back Viharnath
+        </button>
+      </div>
+      <h1>Photosynthesis in Vascular Plants (Overview)</h1>
+      <p class="boss-sub">From Lecture Notes, Unit IV — Cellular Respiration &amp; Chlorophyll Dynamics</p>
+      <hr />
+      <p>
+        <strong>Photosynthesis</strong> is a biochemical process utilized by photoautotrophic organisms
+        to convert light energy into chemical energy stored within carbohydrate molecules such as glucose.
+        The primary light-dependent reactions occur within the thylakoid membranes of chloroplasts.
+      </p>
+      <table class="boss-table">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Primary Location</th>
+            <th>Key Inputs</th>
+            <th>Key Outputs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Light-Dependent Reactions</td>
+            <td>Thylakoid Membrane</td>
+            <td>H₂O, Photons, ADP, NADP⁺</td>
+            <td>O₂, ATP, NADPH</td>
+          </tr>
+          <tr>
+            <td>Calvin Cycle (Light-Independent)</td>
+            <td>Stroma</td>
+            <td>CO₂, ATP, NADPH</td>
+            <td>G3P, ADP, NADP⁺</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <em>Note:</em> Please ensure you maintain an expressionless posture similar to Viharnath while reading
+        this table so no one suspects anything.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Urgent Marquee -->
+  <div class="ticker-bar" aria-label="Live Viharnath Telemetry">
+    <div class="ticker-track">
+      <span>🔴 LIVE TELEMETRY: BLINKS RECORDED SINCE 2021: <strong>0</strong></span>
+      <span>•</span>
+      <span>CURRENT MOOD: <strong>CLASSIFIED NEUTRAL</strong></span>
+      <span>•</span>
+      <span>"REACHING IN 5 MINS" ACCURACY: <strong>3.14%</strong></span>
+      <span>•</span>
+      <span>PASSPORT PHOTO SMILE INDEX: <strong>-12%</strong></span>
+      <span>•</span>
+      <span>CAUTION: <strong>PROLONGED EYE CONTACT MAY CAUSE EXISTENTIAL INTROSPECTION</strong></span>
+      <span>•</span>
+      <span>🔴 LIVE TELEMETRY: BLINKS RECORDED SINCE 2021: <strong>0</strong></span>
+      <span>•</span>
+      <span>CURRENT MOOD: <strong>CLASSIFIED NEUTRAL</strong></span>
+      <span>•</span>
+      <span>"REACHING IN 5 MINS" ACCURACY: <strong>3.14%</strong></span>
+      <span>•</span>
+      <span>PASSPORT PHOTO SMILE INDEX: <strong>-12%</strong></span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation / Control Deck -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="govt-seal" title="Ministry of Unblinking Affairs">👁️</div>
+        <div>
+          <div class="brand-kicker">DEPT. OF VIHARNATH AFFAIRS • FORM 420-V</div>
+          <div class="brand-title">VIHARNATH<span class="accent-dot">.GOV.LOL</span></div>
+        </div>
+      </div>
+
+      <nav class="quick-nav" aria-label="Page sections">
+        <a href="#studio">Passport Lab</a>
+        <a href="#blink-arena">Blink Test</a>
+        <a href="#oracle">Ask Viharnath</a>
+        <a href="#arcade">Catch Game</a>
+        <a href="#sightings">Lore</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="sound-toggle-btn" class="ctrl-btn" type="button" aria-pressed="true">
+          🔊 Sound: ON
+        </button>
+        <button id="rain-btn" class="ctrl-btn ctrl-yellow" type="button">
+          🌧️ Vihar Rain
+        </button>
+        <button id="chaos-toggle-btn" class="ctrl-btn ctrl-danger" type="button" aria-pressed="false">
+          ⚡ Overdrive
+        </button>
+        <button id="boss-mode-btn" class="ctrl-btn ctrl-plain" type="button" title="Viharnath is walking behind you!">
+          👔 Act Normal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Dossier & Interactive Studio -->
+    <section id="studio" class="hero-section">
+      <div class="hero-banner">
+        <div class="stamp-pill">FILE #0001 • PUBLIC RECORD</div>
+        <h1>
+          THE UNOFFICIAL OFFICIAL PORTAL OF
+          <span class="highlight-name">VIHARNATH</span>
+        </h1>
+        <p class="hero-subtitle">
+          One passport photo. Zero blinks. Infinite aura. Customize his vibe, test his reflexes,
+          consult his judgment, or try to catch him before he cancels tonight's plan.
+        </p>
+        <div id="gaze-telemetry" class="gaze-telemetry">
+          👁️ Stare Monitor: <span id="gaze-status">Calibrating eye contact... move your cursor.</span>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left: Interactive Passport Canvas -->
+        <div class="passport-card-wrap">
+          <div id="passport-tilt-box" class="passport-card">
+            <div class="passport-card-header">
+              <span>🇮🇳 REPUBLIC OF VIHARNATH</span>
+              <span class="doc-id">ID: VHR-007-STARE</span>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="viharnath-canvas" width="450" height="600"></canvas>
+              <div id="stare-caption-pill" class="stare-caption-pill">
+                MODE: STANDARD PASSPORT CITIZEN
+              </div>
+              <div id="secret-hint" class="secret-hint" title="Pssst... click his face 5 times">
+                👁️x<span id="face-clicks">0</span>
+              </div>
+            </div>
+
+            <div class="passport-footer-strip">
+              <div>
+                <div class="meta-label">SURNAME / GIVEN NAME</div>
+                <div class="meta-val">VIHARNATH (NO MIDDLE NAME NEEDED)</div>
+              </div>
+              <div>
+                <div class="meta-label">EXPIRY</div>
+                <div class="meta-val">NEVER</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-export-row">
+            <button id="enhance-stare-btn" class="brutal-btn btn-red" type="button">
+              🔍 Enhance Stare (<span id="zoom-level-label">1</span>/5)
+            </button>
+            <button id="slam-stamp-btn" class="brutal-btn btn-navy" type="button">
+              💮 Slam Stamp
+            </button>
+            <button id="clear-stamps-btn" class="brutal-btn btn-light" type="button">
+              🧽 Reset
+            </button>
+            <button id="download-meme-btn" class="brutal-btn btn-yellow" type="button">
+              💾 Export PNG Meme
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Customization Controls + Vital Stats + Excuse Machine -->
+        <div class="controls-column">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>🎨 Viharnath Vibe Customizer</h2>
+              <span class="badge">LIVE BACKGROUND CUTOUT</span>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label">1. Swap His Passport Reality:</label>
+              <div class="chip-grid" id="bg-selector">
+                <button class="chip active" data-bg="passport" type="button">🪪 Boring Passport</button>
+                <button class="chip" data-bg="explosion" type="button">💥 Action Explosion</button>
+                <button class="chip" data-bg="space" type="button">🌌 Galaxy Brain</button>
+                <button class="chip" data-bg="money" type="button">💸 Suffering Success</button>
+                <button class="chip" data-bg="matrix" type="button">💻 Matrix Hacker</button>
+                <button class="chip" data-bg="bliss" type="button">🏔️ Windows XP Hill</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label">2. Equip Tactical Accessories:</label>
+              <div class="chip-grid" id="prop-selector">
+                <button class="chip" data-prop="shades" type="button">🕶️ Deal With It</button>
+                <button class="chip" data-prop="lasers" type="button">🔴 Laser Eyes</button>
+                <button class="chip" data-prop="crown" type="button">👑 Backbencher King</button>
+                <button class="chip" data-prop="chain" type="button">⛓️ 24K Gold Chain</button>
+                <button class="chip" data-prop="halo" type="button">😇 Innocent Halo</button>
+                <button class="chip" data-prop="aura" type="button">🔥 Super Aura</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label" for="meme-caption-input">3. Bottom Meme Caption (Included in PNG):</label>
+              <div class="caption-input-row">
+                <input
+                  id="meme-caption-input"
+                  type="text"
+                  maxlength="46"
+                  placeholder="e.g. 'BRO REACHING IN 5 MINS' (STILL IN BED)"
+                />
+                <button id="random-caption-btn" class="brutal-btn btn-small" type="button" title="Random funny caption">
+                  🎲
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vital Stats + Excuse Generator -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>📊 Verified Biometric Telemetry</h2>
+              <span class="badge badge-warn">UNVERIFIED</span>
+            </div>
+            <div class="stats-bars">
+              <div class="stat-row">
+                <div class="stat-top">
+                  <span>Probability of Saying "5 Mins Bro"</span>
+                  <strong>99.8%</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-red" style="width: 99.8%"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-top">
+                  <span>Facial Muscle Movement Detected</span>
+                  <strong>0.01%</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-navy" style="width: 2%"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-top">
+                  <span>Chance of Attending 8 AM Lecture</span>
+                  <strong>4.2%</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-yellow" style="width: 4.2%"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-top">
+                  <span>Aura When Entering Canteen Late</span>
+                  <strong>100%</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-green" style="width: 100%"></div></div>
+              </div>
+            </div>
+
+            <div class="excuse-box">
+              <div class="excuse-label">📱 OFFICIAL VIHARNATH EXCUSE GENERATOR</div>
+              <blockquote id="excuse-output">
+                "Bro literally just left my gate, crossing the main signal right now."
+                <span class="excuse-sub">(Reality: Still looking for his left sock)</span>
+              </blockquote>
+              <div class="excuse-actions">
+                <button id="gen-excuse-btn" class="brutal-btn btn-yellow" type="button">
+                  🎰 Generate Fresh Excuse
+                </button>
+                <button id="copy-excuse-btn" class="brutal-btn btn-light" type="button">
+                  📋 Copy for Group Chat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Make Viharnath Blink Challenge -->
+    <section id="blink-arena" class="section-block">
+      <div class="section-title-row">
+        <div>
+          <span class="stamp-pill">EXPERIMENT #09</span>
+          <h2>CAN YOU MAKE VIHARNATH BLINK?</h2>
+          <p>Scientists have tried for 4 years. Deploy maximum chaos below to test his eyelids.</p>
+        </div>
+        <div class="blink-scoreboard">
+          <div class="score-box">
+            <span class="score-label">BLINKS</span>
+            <span id="blink-count" class="score-num">0</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">ATTEMPTS</span>
+            <span id="blink-attempts" class="score-num">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blink-arena-grid">
+        <div class="blink-stage">
+          <div id="blink-photo-frame" class="blink-photo-frame">
+            <img id="blink-img" src="assets/viharnath.jpg" alt="Viharnath staring without blinking" />
+            <div id="sweat-drop" class="sweat-drop hidden">💧</div>
+            <div id="eyelid-twitch" class="eyelid-twitch hidden"></div>
+            <div class="blink-scanline"></div>
+          </div>
+          <div id="blink-log" class="blink-log">
+            Status: Subject maintains deadpan optical lock. Zero blinking observed.
+          </div>
+        </div>
+
+        <div class="blink-triggers">
+          <h3>Deploy Provocation Tactics:</h3>
+          <div class="trigger-grid">
+            <button class="trigger-btn" data-tactic="biryani" type="button">
+              🍛 Offer Free Chicken Biryani
+            </button>
+            <button class="trigger-btn" data-tactic="mom" type="button">
+              📱 Say "Mom Saw Your Gallery"
+            </button>
+            <button class="trigger-btn" data-tactic="quiz" type="button">
+              📝 Announce Surprise 8 AM Viva
+            </button>
+            <button class="trigger-btn" data-tactic="battery" type="button">
+              🪫 Drop Phone Battery to 1%
+            </button>
+            <button class="trigger-btn" data-tactic="joke" type="button">
+              🤡 Tell Your Funniest Dad Joke
+            </button>
+            <button class="trigger-btn" data-tactic="poke" type="button">
+              👉 Poke Right Between Eyebrows
+            </button>
+          </div>
+          <div class="scientist-note">
+            <strong>Lab Note:</strong> Even when exposed to 1000 lumens of WhatsApp "Good Morning"
+            forwards, Viharnath's blink counter has never successfully incremented.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Ask The Stare (Oracle) & Mood Spectrum -->
+    <section id="oracle" class="two-col-section">
+      <div class="panel oracle-panel">
+        <div class="panel-header">
+          <h2>🔮 Consult The Stare (Viharnath Oracle)</h2>
+          <span class="badge">99.9% BLUNT</span>
+        </div>
+        <p class="panel-desc">
+          Unsure about life? Type any question below. Viharnath will examine your choices with
+          deep passport-level judgment and issue an official ruling.
+        </p>
+
+        <div class="quick-prompts">
+          <button class="prompt-chip" type="button">Should I study today?</button>
+          <button class="prompt-chip" type="button">Biryani or Burger?</button>
+          <button class="prompt-chip" type="button">Will I become a millionaire?</button>
+          <button class="prompt-chip" type="button">Should I text them?</button>
+        </div>
+
+        <form id="oracle-form" class="oracle-form">
+          <input
+            id="oracle-input"
+            type="text"
+            placeholder="Ask Viharnath anything..."
+            required
+          />
+          <button class="brutal-btn btn-navy" type="submit">👁️ Judge Me</button>
+        </form>
+
+        <div id="oracle-response" class="oracle-response">
+          <img src="assets/viharnath.jpg" alt="Oracle Viharnath" class="oracle-thumb" />
+          <div class="oracle-verdict-text">
+            <div class="verdict-tag">AWAITING QUESTION...</div>
+            <p id="oracle-answer">
+              Ask a question above. Remember: Viharnath already knows what you did last semester.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Card Same-Photo Emotional Spectrum -->
+      <div class="panel mood-panel">
+        <div class="panel-header">
+          <h2>🎭 The Emotional Range of Viharnath</h2>
+          <span class="badge badge-warn">SPOT THE DIFFERENCE</span>
+        </div>
+        <p class="panel-desc">
+          Click any mood card to run high-tech AI Facial Micro-Expression Scanning.
+        </p>
+
+        <div class="mood-grid">
+          <button class="mood-card" data-mood="Won ₹10 Crore Lottery" type="button">
+            <img src="assets/viharnath.jpg" alt="Viharnath happy" />
+            <span>Winning ₹10 Cr Lottery</span>
+          </button>
+          <button class="mood-card" data-mood="Phone Fell Face-Down On Concrete" type="button">
+            <img src="assets/viharnath.jpg" alt="Viharnath shocked" />
+            <span>Phone Fell Face-Down</span>
+          </button>
+          <button class="mood-card" data-mood="Eating Extra Spicy Pani Puri" type="button">
+            <img src="assets/viharnath.jpg" alt="Viharnath spicy" />
+            <span>Extreme Spicy Pani Puri</span>
+          </button>
+          <button class="mood-card" data-mood="Watching Horror Movie At 3 AM" type="button">
+            <img src="assets/viharnath.jpg" alt="Viharnath scared" />
+            <span>Horror Movie at 3 AM</span>
+          </button>
+          <button class="mood-card" data-mood="Professor Said 'Submit Assignment Today'" type="button">
+            <img src="assets/viharnath.jpg" alt="Viharnath panicked" />
+            <span>Deadline Was Yesterday</span>
+          </button>
+          <button class="mood-card" data-mood="Sleeping With Eyes Open In Class" type="button">
+            <img src="assets/viharnath.jpg" alt="Viharnath sleeping" />
+            <span>Sleeping Eyes-Open</span>
+          </button>
+        </div>
+
+        <div id="mood-readout" class="mood-readout">
+          Click a card above to inspect facial muscle shift.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Mini Arcade Game -->
+    <section id="arcade" class="section-block arcade-section">
+      <div class="section-title-row">
+        <div>
+          <span class="stamp-pill">MINIGAME • HIGH STAKES</span>
+          <h2>CATCH VIHARNATH BEFORE HE CANCELS THE PLAN</h2>
+          <p>
+            You have 20 seconds! Click Viharnath when he pops up at a location to lock him in.
+            Avoid clicking the <strong>⏰ Snoozed Alarms</strong> (-5 pts)!
+          </p>
+        </div>
+        <div class="arcade-hud">
+          <div class="hud-item">⏱️ <span id="game-timer">20</span>s</div>
+          <div class="hud-item">🎯 Score: <span id="game-score">0</span></div>
+          <div class="hud-item">🏆 Best: <span id="game-best">0</span></div>
+          <button id="start-game-btn" class="brutal-btn btn-yellow" type="button">
+            ▶️ Start Catching
+          </button>
+        </div>
+      </div>
+
+      <div id="game-board" class="game-board">
+        <div class="hole" data-idx="0"><span class="hole-label">🛏️ His Bed</span><div class="mole"></div></div>
+        <div class="hole" data-idx="1"><span class="hole-label">☕ Chai Tapri</span><div class="mole"></div></div>
+        <div class="hole" data-idx="2"><span class="hole-label">🚿 "In Shower"</span><div class="mole"></div></div>
+        <div class="hole" data-idx="3"><span class="hole-label">🛺 Auto Stand</span><div class="mole"></div></div>
+        <div class="hole" data-idx="4"><span class="hole-label">🍛 Canteen</span><div class="mole"></div></div>
+        <div class="hole" data-idx="5"><span class="hole-label">🚪 Hostel Gate</span><div class="mole"></div></div>
+        <div class="hole" data-idx="6"><span class="hole-label">🎮 Gaming Chair</span><div class="mole"></div></div>
+        <div class="hole" data-idx="7"><span class="hole-label">🚦 Main Signal</span><div class="mole"></div></div>
+        <div class="hole" data-idx="8"><span class="hole-label">👻 Seen-Zoned</span><div class="mole"></div></div>
+      </div>
+
+      <div id="game-result-banner" class="game-result-banner hidden"></div>
+    </section>
+
+    <!-- Section 5: Global Petition + Lore Sightings -->
+    <section id="sightings" class="two-col-section">
+      <div class="panel petition-panel">
+        <div class="panel-header">
+          <h2>✍️ Global Petition: Make Viharnath Smile</h2>
+          <span class="badge">URGENT</span>
+        </div>
+        <p class="panel-desc">
+          Millions of pixels have been photographed, yet not a single teeth-showing smile has been
+          verified in wild conditions. Add your signature to this historic appeal.
+        </p>
+
+        <div class="petition-meter">
+          <div class="petition-number" id="petition-count">1,420,068</div>
+          <div class="petition-sub">signatures demanding at least a 4% smirk</div>
+          <div class="bar-track big-track">
+            <div class="bar-fill fill-red" style="width: 82%"></div>
+          </div>
+        </div>
+
+        <button id="sign-petition-btn" class="brutal-btn btn-red btn-full" type="button">
+          ✍️ Sign The Petition Now
+        </button>
+        <div id="petition-feedback" class="petition-feedback"></div>
+
+        <div class="awards-list">
+          <h3>🏆 Official Viharnath Honors</h3>
+          <ul>
+            <li>🥇 <strong>2024 National Staring Champion</strong> (Beat a statue in 4 mins)</li>
+            <li>🥈 <strong>Runner-Up, Punctuality Olympics</strong> (Showed up 2 days later)</li>
+            <li>🎖️ <strong>Aadhaar Card Photo Hall of Fame</strong> (First photo ever taken in 4K)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel sightings-panel">
+        <div class="panel-header">
+          <h2>💬 Verified Witness Testimonials</h2>
+          <span class="badge">CITIZEN LOG</span>
+        </div>
+
+        <div id="sightings-list" class="sightings-list">
+          <article class="sighting-item">
+            <div class="sighting-author">🖼️ Mona Lisa — Louvre Museum</div>
+            <p>"Honestly? I practiced my mysterious neutral stare by studying Viharnath's passport photo."</p>
+          </article>
+          <article class="sighting-item">
+            <div class="sighting-author">🤖 Google reCAPTCHA Server</div>
+            <p>"We asked Viharnath to prove he's not a robot. He stared at the checkbox until it ticked itself."</p>
+          </article>
+          <article class="sighting-item">
+            <div class="sighting-author">⏰ His 6:00 AM Alarm Clock</div>
+            <p>"I screamed at 90 decibels for 45 minutes. He just looked at me like I owed him money."</p>
+          </article>
+          <article class="sighting-item">
+            <div class="sighting-author">📍 Google Maps Live ETA</div>
+            <p>"When Viharnath says '5 mins away', our algorithm automatically adds +42 minutes and a chai stop."</p>
+          </article>
+        </div>
+
+        <form id="sighting-form" class="sighting-form">
+          <h3>Add Your Own Viharnath Sighting / Inside Joke:</h3>
+          <input id="sighting-name" type="text" placeholder="Your Name / Role (e.g. Hostel Warden)" required />
+          <textarea
+            id="sighting-text"
+            rows="2"
+            placeholder="Write something funny about Viharnath..."
+            required
+          ></textarea>
+          <button class="brutal-btn btn-navy" type="submit">📌 Pin To Official Record</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>VIHARNATH.GOV.LOL</strong> — Built with 100% pure affection &amp; zero permission from Viharnath.
+      </div>
+      <div class="footer-tiny">
+        Disclaimer: No Viharnaths blinked during the production of this website. Press <code>↑ ↑ ↓ ↓ ← → ← → B A</code> or click his forehead 5 times for a secret!
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-area" class="toast-area" aria-live="polite"></div>
+
+  <!-- Base64 image data ensures pixel manipulation + PNG export work offline & via file:// -->
+  <script src="assets/viharnath-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
